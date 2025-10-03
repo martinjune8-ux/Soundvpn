@@ -1,0 +1,52 @@
+version: '3.8'
+services:
+  wireguard:
+    image: linuxserver/wireguard
+    container_name: wireguard
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/London
+      - SERVERURL=${SERVERURL}
+      - SERVERPORT=${SERVERPORT}
+      - PEERS=0
+      - PEERDNS=1.1.1.1
+    volumes:
+      - ./wireguard/config:/config
+      - /lib/modules:/lib/modules:ro
+    network_mode: "host"
+    restart: unless-stopped
+
+  api:
+    build: ./api
+    container_name: vpn-api
+    cap_add:
+      - NET_ADMIN
+    environment:
+      - PORT=3000
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_EXPIRES_IN=${JWT_EXPIRES_IN}
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
+      - STRIPE_PRICE_ID=${STRIPE_PRICE_ID}
+      - SERVERURL=${SERVERURL}
+      - SERVERPORT=${SERVERPORT}
+    volumes:
+      - ./api:/usr/src/app
+      - ./wireguard/config:/wg-config
+      - ./api/data:/usr/src/app/data
+    network_mode: "host"
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:stable
+    container_name: vpn-nginx
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./web:/usr/share/nginx/html:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    network_mode: "host"
+    restart: unless-stopped

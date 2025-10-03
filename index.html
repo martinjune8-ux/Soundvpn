@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>VPN Admin</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; }
+    input { margin: 6px 0; display: block; padding:6px; width:100%; max-width:400px; }
+    button{ padding:8px 12px; margin-top:6px; }
+    .hidden { display:none; }
+    img { max-width: 300px; }
+  </style>
+</head>
+<body>
+  <h1>VPN Admin</h1>
+
+  <div id="auth">
+    <h2>Register</h2>
+    <input id="regEmail" placeholder="Email" />
+    <input id="regPass" placeholder="Password" type="password" />
+    <button id="btnRegister">Register</button>
+
+    <h2>Login</h2>
+    <input id="loginEmail" placeholder="Email" />
+    <input id="loginPass" placeholder="Password" type="password" />
+    <button id="btnLogin">Login</button>
+  </div>
+
+  <div id="account" class="hidden">
+    <div id="userInfo"></div>
+    <button id="btnLogout">Logout</button>
+    <div id="paymentArea" class="hidden">
+      <h3>Pay £7.99 for lifetime access</h3>
+      <button id="btnPay">Pay £7.99</button>
+    </div>
+
+    <h2>Create Client</h2>
+    <form id="createForm">
+      Name: <input id="name" required><br>
+      Address (e.g. 10.13.13.10/32): <input id="address" required><br>
+      <button>Create client</button>
+    </form>
+    <div id="result"></div>
+
+    <h2>My Clients</h2>
+    <ul id="clients"></ul>
+  </div>
+
+<script src="/app.js"></script>
+</body>
+</html>
